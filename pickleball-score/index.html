@@ -3,32 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pickleball Score: Privacy Policy</title>
+<title>Offline Pickleball Scorekeeper: App and Privacy Policy</title>
+<meta name="description" content="A pickleball scorekeeper for Android that calls the score out loud and works offline. App overview and privacy policy.">
+<meta name="theme-color" content="#1F4FE0">
+<meta property="og:title" content="Offline Pickleball Scorekeeper">
+<meta property="og:description" content="Tap who won the rally. The app calls the score out loud.">
+<meta property="og:image" content="https://mohammedhadad.github.io/privacy/pickleball-score/icon-512.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #EEF0F4; color: #14213D; font: 17px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  header { background: #FF5A1F; padding: 32px 20px; }
-  header div, main { max-width: 740px; margin: 0 auto; }
-  h1 { margin: 0; font-size: 1.8rem; line-height: 1.2; }
-  header p { margin: 6px 0 0; font-weight: 600; }
-  main { background: #fff; padding: 20px 24px 40px; }
-  h2 { margin: 30px 0 6px; font-size: 1.2rem; }
-  p, ul { margin: 8px 0; }
-  a { color: #173DB3; }
+  @font-face { font-family: Kanit; font-style: italic; font-weight: 800; font-display: swap; src: url(fonts/kanit-latin-800-italic.woff2) format('woff2'); }
+  @font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) format('woff2'); }
+  :root { color-scheme: light; --orange: #FF5A1F; --navy: #14213D; --ball: #D9F53C; --court: #1F4FE0; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fff; color: var(--navy); font: 18px/1.6 Barlow, system-ui, 'Segoe UI', Roboto, sans-serif; }
+  h1, h2 { font-family: Kanit, Barlow, system-ui, sans-serif; font-style: italic; font-weight: 800; line-height: 1.05; margin: 0; text-wrap: balance; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  /* The top of the page is a court: sidelines, kitchen line and centre line. */
+  header { position: relative; overflow: hidden; background: var(--court); color: #fff; }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #fff; stroke-width: 5; fill: none; opacity: .2; }
+  header .wrap { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 320px); gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+  .icon { display: block; width: 100%; height: auto; border-radius: 22%; box-shadow: 0 18px 0 rgba(20, 33, 61, .35); }
+  h1 { font-size: clamp(2.3rem, 6vw, 3.7rem); }
+  header p { margin: 18px 0 28px; font-size: 1.25rem; line-height: 1.45; max-width: 30em; }
+  .button { display: inline-block; background: var(--ball); color: var(--navy); font-weight: 600; text-decoration: none; padding: 13px 26px; border-radius: 999px; }
+  .button:hover { background: #fff; }
+
+  .features { background: var(--navy); color: #fff; }
+  .features ul { list-style: none; margin: 0 auto; padding-top: 44px; padding-bottom: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .features strong { display: block; color: var(--ball); font-size: 1.3rem; line-height: 1.3; margin-bottom: 6px; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 64px 20px; }
+  main h2 { font-size: clamp(2rem, 5vw, 2.8rem); }
+  .date { margin: 8px 0 24px; font-weight: 600; }
+  .short { background: var(--ball); border-radius: 20px; padding: 20px 26px; margin: 0 0 28px; }
+  .short p { margin: 0 0 4px; font-weight: 600; }
+  .short ul { margin: 0; }
+  h3 { margin: 34px 0 6px; font-size: 1.3rem; line-height: 1.3; }
+  main p, main ul { margin: 8px 0; }
+  main ul { padding-left: 22px; }
+  main li { margin: 6px 0; }
+  main a { color: #173DB3; overflow-wrap: anywhere; }
+  footer { background: var(--orange); color: var(--navy); font-weight: 600; }
+  footer .wrap { padding-top: 26px; padding-bottom: 26px; }
+  footer p { margin: 0; }
+  footer a { color: inherit; }
+
+  @media (max-width: 720px) {
+    header .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; padding-bottom: 44px; }
+    .inner { display: none; }
+    .art { order: -1; width: 148px; }
+    .icon { box-shadow: 0 9px 0 rgba(20, 33, 61, .35); }
+    header p { font-size: 1.15rem; margin: 14px 0 24px; }
+    .features ul { grid-template-columns: 1fr; gap: 24px; padding-top: 34px; padding-bottom: 34px; }
+    main { padding-top: 44px; padding-bottom: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<header><div>
-  <h1>Pickleball Score: Privacy Policy</h1>
-  <p>Effective December 24, 2026</p>
-</div></header>
-<main>
+<header>
+  <svg class="lines" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 36H1200M0 464H1200"/><path class="inner" vector-effect="non-scaling-stroke" d="M905 36V464M905 250H1200"/></svg>
+  <div class="wrap">
+    <div>
+      <h1>Offline Pickleball Scorekeeper</h1>
+      <p>Tap the side that won the rally. The app calls the score out loud and shows who serves next.</p>
+      <a class="button" href="#privacy">Read the privacy policy</a>
+    </div>
+    <div class="art"><img class="icon" src="icon.svg" width="512" height="512" alt="App icon: a pickleball paddle with the number 11 and a yellow ball"></div>
+  </div>
+</header>
+<section class="features" aria-label="What the app does">
+  <ul class="wrap">
+    <li><strong>Hear the score</strong>A voice calls it after every rally, so all players know it.</li>
+    <li><strong>Play offline</strong>Keep score at the park, the gym or the club without internet.</li>
+    <li><strong>Start right away</strong>No account and no subscription. Open the app and play.</li>
+  </ul>
+</section>
+<main id="privacy">
+<h2>Privacy policy</h2>
+<p class="date">Effective December 24, 2026</p>
+<div class="short">
+  <p>In short</p>
+  <ul>
+    <li>Player names, scores and match history are saved on your phone. We never receive them.</li>
+    <li>The app shows ads from Google AdMob, which collects some device data when you are online.</li>
+  </ul>
+</div>
 <p>This policy covers the Android app "Offline Pickleball Scorekeeper" (shown as "Pickleball Score" on your phone, package com.pickleballscorekeeper.app), made by Nuzha. You don't need an account to use it.</p>
 
-<h2>1. What stays on your phone</h2>
+<h3>1. What stays on your phone</h3>
 <p>Player names, team colors, scores, match history and settings are saved only on your phone. We never receive them. You can delete a match in History. Uninstalling the app, or clearing its data in Android settings, removes everything the app saved on the phone. If Android backup is turned on, Google may keep a copy of app data in your own Google account.</p>
 
-<h2>2. Ads (Google AdMob)</h2>
+<h3>2. Ads (Google AdMob)</h3>
 <p>The app is supported by ads from Google AdMob. When you are online, Google's ads software automatically collects and shares:</p>
 <ul>
   <li>your IP address, which can be used to estimate your general location</li>
@@ -39,33 +110,34 @@
 <p>Google uses this for advertising, analytics and fraud prevention, and encrypts it while it is sent. Read the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>. Partners that show ads through Google may also receive this information.</p>
 <p>We do not send your player names, scores or match history to Google's ads software.</p>
 
-<h2>3. Your ad choices</h2>
+<h3>3. Your ad choices</h3>
 <ul>
   <li>Where the law requires it, for example in the European Economic Area and the UK, the app asks for your consent before it loads ads. You can change your answer later in the app: Settings, then "Ad privacy choices".</li>
   <li>You can reset or delete your advertising ID in the Android settings, in the Google or Privacy section, under Ads.</li>
   <li>You can keep score without an internet connection. No ads are loaded then.</li>
 </ul>
 
-<h2>4. When you write to us</h2>
+<h3>4. When you write to us</h3>
 <p>"Write to the developer" opens your own email app with a message that includes the app version, your phone model and your Android version. You can read and change it before you send it. If you send it, we receive your email address and what you wrote. We use them only to answer you and fix problems, and we keep the message only as long as we need it for that. Ask us and we will delete it.</p>
 
-<h2>5. When you share a result</h2>
+<h3>5. When you share a result</h3>
 <p>Sharing a result opens your phone's share menu. The picture or text goes only to the app and the people you choose.</p>
 
-<h2>6. Google Play</h2>
+<h3>6. Google Play</h3>
 <p>The app uses Google Play to check for new versions and to show the rating window. Google handles this under its own privacy policy.</p>
 
-<h2>7. Selling and sharing data</h2>
+<h3>7. Selling and sharing data</h3>
 <p>We don't sell your data for money. The ad data in section 2 is shared with Google and its advertising partners. Some US state laws may call this "selling" or "sharing". You can limit it with the choices in section 3.</p>
 
-<h2>8. Children</h2>
+<h3>8. Children</h3>
 <p>The app is for people aged 13 and over and is not directed at children. If you believe a child has sent us personal information, write to us and we will delete it.</p>
 
-<h2>9. Changes</h2>
+<h3>9. Changes</h3>
 <p>If this policy changes, we will post the new version on this page with a new date.</p>
 
-<h2>10. Contact</h2>
+<h3>10. Contact</h3>
 <p>Nuzha: <a href="mailto:nuzha.studio@gmail.com">nuzha.studio@gmail.com</a></p>
 </main>
+<footer><div class="wrap"><p>Made by Nuzha. Questions? <a href="mailto:nuzha.studio@gmail.com">nuzha.studio@gmail.com</a></p></div></footer>
 </body>
 </html>
